@@ -3,7 +3,6 @@ const config = require('../config');
 const { HttpError } = require('../utils/http');
 const { STATUSES, RECENCY_HOURS, validateReport, parseId } = require('../utils/validate');
 
-/** Common SELECT: report + reporter + upvote count + whether `me` already confirmed it. */
 const reportSelect = (meParam) => `
   SELECT r.id, r.user_id, r.area, r.status, r.estimated_duration, r.notes,
          r.reported_at, r.verified, u.name AS reported_by,
@@ -13,7 +12,6 @@ const reportSelect = (meParam) => `
 
 const shape = (row, me) => ({
   ...row,
-  // "Verified" = an admin verified it OR enough neighbours confirmed it
   admin_verified: row.verified,
   verified: row.verified || row.upvote_count >= config.communityVerifyThreshold,
   is_mine: !!me && row.user_id === me.id,
@@ -62,7 +60,6 @@ async function upvoteCount(reportId) {
   return rows[0].n;
 }
 
-/** Confirm / upvote a report. One per user per report (DB primary key). */
 exports.upvote = async (req, res) => {
   const id = parseId(req.params.id);
   const { rows } = await db.query('SELECT id, user_id, reported_at FROM reports WHERE id = $1', [id]);
@@ -87,7 +84,6 @@ exports.removeUpvote = async (req, res) => {
   res.json({ message: 'Confirmation removed.', upvote_count: await upvoteCount(id), upvoted_by_me: false });
 };
 
-/** Summary of the last 24h of reports for one area (powers "Your Area Summary"). */
 exports.areaSummary = async (req, res) => {
   const area = (req.query.area || '').trim();
   if (!area) throw new HttpError(400, 'Query parameter "area" is required.');
