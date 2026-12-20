@@ -1,29 +1,29 @@
 {
-  "name": "gridwatch-gh-backend",
-  "version": "1.0.0",
-  "description": "GridWatch GH - Community Power Outage Log & Backup Planner (REST API)",
-  "main": "src/server.js",
-  "scripts": {
-    "start": "node src/server.js",
+  "name":"gridwatch-gh-backend",
+  "version":"1.0.0",
+  "description":"GridWatch GH - Community Power Outage Log & Backup Planner (REST API)",
+  "main":"src/server.js",
+  "scripts":{
+    "start":"node src/server.js",
     "dev": "node --watch src/server.js",
-    "db:init": "node scripts/run-sql.js db/schema.sql",
-    "db:seed": "node scripts/run-sql.js db/seed.sql",
-    "db:reset": "node scripts/run-sql.js db/schema.sql db/seed.sql",
-    "hash": "node scripts/hash.js",
-    "test:smoke": "node scripts/smoke-test.js"
+    "db:init":"node scripts/run-sql.js db/schema.sql",
+    "db:seed":"node scripts/run-sql.js db/seed.sql",
+    "db:reset":"node scripts/run-sql.js db/schema.sql db/seed.sql",
+    "hash":"node scripts/hash.js",
+    "test:smoke":"node scripts/smoke-test.js"
   },
-  "engines": {
-    "node": ">=18"
+  "engines":{
+    "node":">=18"
   },
-  "license": "ISC",
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "express-rate-limit": "^8.7.6",
-    "helmet": "^9.0.0",
-    "jsonwebtoken": "^9.0.3",
-    "pg": "^8.23.1"
+  "license":"ISC",
+  "dependencies":{
+    "bcryptjs":"^3.0.3",
+    "cors":"^2.8.6",
+    "dotenv":"^18.0.10",
+    "express":"^5.3.0",
+    "express-rate-limit":"^8.7.6",
+    "helmet":"^9.0.0",
+    "jsonwebtoken":"^9.0.3",
+    "pg":"^8.23.1"
   }
 }
