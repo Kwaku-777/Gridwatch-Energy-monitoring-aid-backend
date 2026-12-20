@@ -8,7 +8,6 @@ exports.getMe = async (req, res) => {
   res.json({ user: rows[0] });
 };
 
-// Email, role and password are deliberately NOT editable here.
 exports.updateMe = async (req, res) => {
   const v = validateProfile(req.body);
   const { rows } = await db.query(
