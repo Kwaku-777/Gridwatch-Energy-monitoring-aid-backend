@@ -31,7 +31,6 @@ exports.list = async (req, res) => {
   res.json({ count: rows.length, categories: CATEGORIES, tips: rows });
 };
 
-// ---- Admin only (enforced by requireRole('admin') in the router) ----
 exports.create = async (req, res) => {
   const v = validateTip(req.body);
   const { rows } = await db.query(
@@ -59,7 +58,6 @@ exports.remove = async (req, res) => {
   res.json({ message: 'Advisory deleted.' });
 };
 
-// ---- Bookmarks (any logged-in user) ----
 exports.bookmark = async (req, res) => {
   const id = parseId(req.params.id);
   const exists = await db.query('SELECT 1 FROM tips WHERE id = $1', [id]);
