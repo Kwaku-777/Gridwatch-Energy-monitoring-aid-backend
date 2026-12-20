@@ -6,17 +6,13 @@ const config = {
   isProd,
   port: parseInt(process.env.PORT, 10) || 3003,
   databaseUrl: process.env.DATABASE_URL,
-  // 'true' | 'false' | undefined (auto: SSL on for any non-localhost database)
   dbSsl: process.env.DB_SSL,
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
-  // Comma-separated list of allowed browser origins (no trailing slash, no path).
   corsOrigins: (process.env.CORS_ORIGINS ||
     'http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000,http://localhost:8080,http://127.0.0.1:8080')
     .split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean),
-  // A report is shown as "Verified" once this many different users confirm it.
   communityVerifyThreshold: parseInt(process.env.COMMUNITY_VERIFY_THRESHOLD, 10) || 5,
-  // Only reports newer than this can be confirmed/upvoted.
   upvoteWindowHours: parseInt(process.env.UPVOTE_WINDOW_HOURS, 10) || 48,
 };
 
