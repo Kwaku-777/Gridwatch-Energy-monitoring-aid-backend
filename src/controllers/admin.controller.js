@@ -3,10 +3,6 @@ const config = require('../config');
 const { HttpError } = require('../utils/http');
 const { parseId } = require('../utils/validate');
 
-/**
- * "Active outage area" = an area whose MOST RECENT report in the last 24 hours is an Outage.
- * (So an "Outage" report followed by a "Power On" report in the same area no longer counts.)
- */
 exports.metrics = async (_req, res) => {
   const [totals, active] = await Promise.all([
     db.query(`SELECT
@@ -43,7 +39,6 @@ exports.listReports = async (req, res) => {
   res.json({ count: rows.length, community_threshold: config.communityVerifyThreshold, reports: rows });
 };
 
-/** Body: { verified: true|false } — defaults to true. */
 exports.verifyReport = async (req, res) => {
   const id = parseId(req.params.id);
   const verified = req.body && req.body.verified === false ? false : true;
