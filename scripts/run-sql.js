@@ -1,5 +1,3 @@
-// Usage: node scripts/run-sql.js db/schema.sql [db/seed.sql ...]
-// Runs .sql files against DATABASE_URL (same SSL logic as the app).
 const fs = require('fs');
 const path = require('path');
 const { pool } = require('../src/db');
