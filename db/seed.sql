@@ -1,13 +1,3 @@
--- =====================================================================
--- GridWatch GH — demo seed data (idempotent: safe to re-run)
--- Run AFTER schema.sql.  Demo credentials (LOCAL/DEMO USE ONLY):
---   admin@gridwatch.gh     / admin12345   (role: admin)
---   testuser@example.com   / password123  (role: user)
---   all other seed users   / password123
--- Hashes below are bcrypt (cost 10). Regenerate with: npm run hash -- <password>
--- Report timestamps are relative to NOW() so the feed always looks fresh.
--- =====================================================================
-
 INSERT INTO users (name, email, password_hash, role, city, neighborhood, backup_setup) VALUES
  ('GridWatch Admin', 'admin@gridwatch.gh',   '$2b$10$CcWuWwVkjhm6MgQEBFyXiem/YQPqFTXvLgnRgjPO8UpWpfnPFg2XS', 'admin', 'Accra',  'Ridge',      'Generator'),
  ('Test User',       'testuser@example.com', '$2b$10$QYLfijLXCniH8P/IvdTSwOEut/5hOSc7JAyiJOiGTomkvpLnFt.SW', 'user',  'Accra',  'East Legon', 'Inverter'),
@@ -19,7 +9,6 @@ INSERT INTO users (name, email, password_hash, role, city, neighborhood, backup_
  ('anon99',          'anon99@example.com',   '$2b$10$QYLfijLXCniH8P/IvdTSwOEut/5hOSc7JAyiJOiGTomkvpLnFt.SW', 'user',  'Accra',  'Spintex',    'None')
 ON CONFLICT DO NOTHING;
 
--- ---- Reports (minutes_ago keeps them recent) ------------------------
 INSERT INTO reports (user_id, area, status, estimated_duration, notes, reported_at, verified)
 SELECT u.id, v.area, v.status, v.dur, v.notes, NOW() - (v.mins_ago || ' minutes')::interval, v.verified
 FROM (VALUES
@@ -36,7 +25,6 @@ FROM (VALUES
 JOIN users u ON u.email = v.email
 WHERE NOT EXISTS (SELECT 1 FROM reports r WHERE r.notes = v.notes);
 
--- ---- Upvotes / confirmations ---------------------------------------
 INSERT INTO report_upvotes (report_id, user_id)
 SELECT r.id, u.id
 FROM (VALUES
@@ -53,7 +41,6 @@ JOIN reports r ON r.notes = v.note
 JOIN users u   ON u.email = v.email
 ON CONFLICT DO NOTHING;
 
--- ---- Official safety & energy tips ---------------------------------
 INSERT INTO tips (title, category, content, author_id)
 SELECT v.title, v.category, v.content, (SELECT id FROM users WHERE email = 'admin@gridwatch.gh')
 FROM (VALUES
@@ -84,7 +71,6 @@ FROM (VALUES
 ) AS v(title, category, content)
 WHERE NOT EXISTS (SELECT 1 FROM tips t WHERE t.title = v.title);
 
--- ---- Demo bookmark for the test user -------------------------------
 INSERT INTO tip_bookmarks (user_id, tip_id)
 SELECT u.id, t.id FROM users u, tips t
 WHERE u.email = 'testuser@example.com' AND t.title = 'Protecting Fridges & TVs from Low Voltage'
