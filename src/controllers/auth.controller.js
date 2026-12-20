@@ -9,7 +9,6 @@ const PUBLIC_USER = 'id, name, email, role, city, neighborhood, backup_setup, cr
 exports.register = async (req, res) => {
   const v = validateRegister(req.body);
   const hash = await bcrypt.hash(v.password, 10);
-  // role is NEVER taken from the request body: self-registered accounts are always 'user'.
   try {
     const { rows } = await db.query(
       `INSERT INTO users (name, email, password_hash, role, city, neighborhood, backup_setup)
