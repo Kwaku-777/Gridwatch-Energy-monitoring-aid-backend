@@ -1,6 +1,3 @@
-// End-to-end API smoke test. Start the API first, then:
-//   BASE=http://localhost:3003 npm run test:smoke
-// Uses the seeded demo accounts, creates a throw-away user, and leaves one extra "smokeNNN@example.com" user behind (delete it in pgAdmin if you like).
 const BASE = process.env.BASE || 'http://localhost:3003';
 let pass = 0, failN = 0;
 
@@ -11,7 +8,7 @@ async function call(method, path, { token, body } = {}) {
     body: body ? JSON.stringify(body) : undefined,
   });
   let data = {};
-  try { data = await res.json(); } catch { /* empty */ }
+  try { data = await res.json(); } catch {  }
   return { status: res.status, data };
 }
 function check(name, cond, extra = '') {
