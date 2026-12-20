@@ -16,6 +16,7 @@ GridWatch GH is a  platform for logging power outages/dumsor in Ghana. This repo
 | :--- | :--- | :--- |
 | Admin | `admin@gmail.com` | `admin12345` |
 | Regular user | `labrat@gmail.com` | `password123` |
+
 The admin placeholder is the only way I've made for a user to gain admin privilege  
 
 ## Technologies Used 
