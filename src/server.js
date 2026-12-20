@@ -7,13 +7,12 @@ const routes = require('./routes');
 const { notFound, errorHandler } = require('./middleware/errors');
 
 const app = express();
-app.set('trust proxy', 1); // Render sits behind a proxy
+app.set('trust proxy', 1); 
 
 app.use(helmet());
 app.use(
   cors({
     origin(origin, cb) {
-      // No Origin header = curl / server-to-server / same-origin: allow.
       if (!origin || config.corsOrigins.includes(origin)) return cb(null, true);
       cb(new Error(`CORS: origin ${origin} is not allowed`));
     },
