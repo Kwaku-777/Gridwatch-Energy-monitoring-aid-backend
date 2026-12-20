@@ -4,7 +4,6 @@ const config = require('./config');
 function wantsSsl(url, flag) {
   if (flag === 'true') return true;
   if (flag === 'false') return false;
-  // Auto: Render (internal or external) and any remote host → SSL; localhost → no SSL
   try {
     const host = new URL(url).hostname;
     return !['localhost', '127.0.0.1', '::1'].includes(host);
@@ -21,7 +20,6 @@ const pool = new Pool({
   connectionTimeoutMillis: 10000,
 });
 
-// An idle client erroring (e.g. Render restarting the DB) must not crash the process.
 pool.on('error', (err) => console.error('Unexpected PostgreSQL pool error:', err.message));
 
 async function verifyConnection() {
