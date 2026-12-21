@@ -57,12 +57,12 @@ The admin placeholder is the only way I've made for a user to gain admin privile
 3. **Creating the tables:** in pgAdmin's Query Tool, run `db/schema.sql`. Optionally run `db/seed.sql` for demo users, reports and tips (the demo admin is `admin@gridwatch.gh` / `admin12345`).(Mine was by hand, the schema and seed are the failsafe)
 4. **Set up your settings:** copy `.env.example` to `.env` and fill in:
    ```
-   DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DBNAME
-   JWT_SECRET=who-knows-anymore-im-tired
-   CORS_ORIGINS=http://localhost:5500,http://127.0.0.1:5500
-   PORT=3003
+   DATABASE_URL=postgresql://gridwatch_db_5eh7_user:CDILlQcxK4URpT25SNdTGlpwKF1IupHw@dpg-dcjg5u61egvs73bhcv90-a.ohio-postgres.render.com:5432/gridwatch_db_5eh7?sslmode=require
+     JWT_SECRET=veryexhaustedrightnow
+      CORS_ORIGINS=http://localhost:5500,http://127.0.0.1:5500
+      PORT=3003  
    ```
-   (For a Render database use its **External** URL when running on your own computer.)
+   For a Render database use its **External** URL when running on your own computer.
 5. **Start the server:**
    ```
    npm start
